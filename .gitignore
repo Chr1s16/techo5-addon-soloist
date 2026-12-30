@@ -1,0 +1,11 @@
+/dist/
+*.o
+*.so
+*.so.*
+*.tar.gz
+/techo5-soloist
+/techo5-soloist-arm
+/soloist
+/entry.json
+*.key
+.DS_Store

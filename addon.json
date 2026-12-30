@@ -1,0 +1,140 @@
+{
+  "id": "techo5-soloist",
+  "version": "0.1.0",
+  "command": [
+    "techo5-soloist"
+  ],
+  "files": [
+    "glibc-armhf.tar.gz"
+  ],
+  "ports": [
+    {
+      "proto": "tcp",
+      "port": 7870,
+      "why": "Spotify Connect ZeroConf pairing and control"
+    }
+  ],
+  "root": false,
+  "memory_mb": 40,
+  "tmp_mb": 8,
+  "api": 1,
+  "capabilities": [
+    "settings",
+    "entities",
+    "commands",
+    "audio.play",
+    "nowplaying",
+    "volume.set",
+    "device.state"
+  ],
+  "place": "playback",
+  "settings": {
+    "fields": [
+      {
+        "key": "api_key",
+        "label": "Soloist API key",
+        "type": "secret",
+        "max": 256
+      },
+      {
+        "key": "name",
+        "label": "Name in Spotify",
+        "type": "string",
+        "max": 64
+      },
+      {
+        "key": "volume",
+        "label": "Start volume (%)",
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "volume_sync",
+        "label": "Sync Spotify volume with device",
+        "type": "bool"
+      },
+      {
+        "key": "download_url",
+        "label": "Custom Soloist tarball URL (optional)",
+        "type": "string",
+        "max": 256
+      }
+    ],
+    "test": true
+  },
+  "entities": [
+    {
+      "domain": "sensor",
+      "id": "status",
+      "name": "Status",
+      "icon": "mdi:spotify",
+      "text": true
+    },
+    {
+      "domain": "sensor",
+      "id": "now_playing",
+      "name": "Now playing",
+      "icon": "mdi:music",
+      "text": true
+    },
+    {
+      "domain": "sensor",
+      "id": "device_name",
+      "name": "Device name",
+      "icon": "mdi:speaker",
+      "text": true,
+      "category": "diagnostic"
+    },
+    {
+      "domain": "sensor",
+      "id": "audio_stats",
+      "name": "Audio stats",
+      "icon": "mdi:chart-line",
+      "text": true,
+      "category": "diagnostic"
+    },
+    {
+      "domain": "sensor",
+      "id": "days_left",
+      "name": "Build days left",
+      "icon": "mdi:calendar-clock",
+      "unit": "d",
+      "category": "diagnostic"
+    },
+    {
+      "domain": "sensor",
+      "id": "version",
+      "name": "Soloist version",
+      "icon": "mdi:information-outline",
+      "text": true,
+      "category": "diagnostic"
+    },
+    {
+      "domain": "button",
+      "id": "update",
+      "name": "Update Soloist",
+      "icon": "mdi:download",
+      "category": "config"
+    },
+    {
+      "domain": "button",
+      "id": "restart",
+      "name": "Restart Soloist",
+      "icon": "mdi:restart",
+      "category": "config"
+    }
+  ],
+  "commands": [
+    {
+      "name": "soloist_update"
+    },
+    {
+      "name": "soloist_restart"
+    },
+    {
+      "name": "soloist_status"
+    }
+  ]
+}
